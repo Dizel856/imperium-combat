@@ -14,3 +14,8 @@
 .owlbear.blocked .layout,.owlbear.blocked .top{display:none}
 .owlbear.saving .layout,.owlbear.saving .top{pointer-events:none;opacity:.72}
 .owlbear .battle-animation-title{font-size:40px}
+.condition-glyph{width:17px;height:17px;flex:none;vertical-align:middle}
+.condition,.status-badge{display:inline-flex!important;align-items:center;gap:5px}
+.condition-help-row{display:flex;align-items:flex-start;gap:9px;padding:8px 10px;border:1px solid #38414d;background:#222a34;border-radius:5px}
+.condition-help-row div{min-width:0}.condition-help-row small{display:block;color:#bdc6d2;margin-top:2px;line-height:1.5}
+#condition-help{display:grid;gap:5px;margin-top:9px}

@@ -1,0 +1,8 @@
+const assert=require('node:assert/strict'),V=require('./visuals.js'),E=require('./engine.js'),K=require('./critical.js');
+assert.equal(V.stats.reduce((a,s)=>a+s.width,0),V.card.width);
+for(const key of E.CONDITIONS){const c=V.condition(key);assert.notEqual(c.id,'unknown');assert.ok(c.tip.length>10);assert.ok(c.path);}
+const b={center:{x:400,y:400},min:{x:350,y:350},max:{x:450,y:450}},a=V.geometry(b,100),c=V.geometry(b,200);assert.ok(Math.abs(a.width-205)<1e-8);assert.ok(Math.abs(c.width-410)<1e-8);assert.equal(a.top,472);
+assert.equal(V.statusPosition(b,100,0).size,30);assert.notEqual(V.statusPosition(b,100,0).y,V.statusPosition(b,100,1).y);
+assert.equal(V.transition(null,3),null);assert.equal(V.transition(0,1).kind,'start');assert.equal(V.transition(1,2).kind,'round');assert.equal(V.transition(2,0).kind,'end');assert.equal(V.transition(2,2),null);
+assert.equal(V.values(E.token('demo','threat',0,0),K).length,5);
+console.log('Visual geometry, status descriptions and announcement transitions passed');
