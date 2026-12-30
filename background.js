@@ -3,7 +3,7 @@ import M from './scene-model.cjs';
 import V from './visuals.js';
 const E=window.Combat,K=window.Critical;
 let running=false,again=false,timer,epoch=0,previousRound=null,modalId=null;
-const asset=name=>new URL('assets/'+name+'.png?v=0.4.0',location.href).href;
+const asset=name=>new URL('assets/'+name+'.png?v=0.5.0',location.href).href;
 function schedule(){clearTimeout(timer);timer=setTimeout(sync,100);}
 function signature(t,s,item,dpi){return JSON.stringify([4,V.values(t,K),t.conditions,t.statusMeta,s.combat.active===t.id,item?.rotation,item?.scale,dpi]);}
 function common(builder,id,key,sig,name,z){
@@ -59,7 +59,7 @@ function updateRound(meta){const next=Number(meta?.[M.SCENE]?.combat?.round)||0,
 async function initializeScene(){epoch++;previousRound=null;if(await OBR.scene.isReady()){const value=await OBR.scene.getMetadata();if(previousRound===null)previousRound=Number(value?.[M.SCENE]?.combat?.round)||0;}schedule();}
 OBR.onReady(async()=>{
  OBR.scene.onReadyChange(()=>initializeScene().catch(console.error));OBR.scene.items.onChange(schedule);OBR.scene.onMetadataChange(meta=>{updateRound(meta);schedule();});OBR.player.onChange(schedule);
- OBR.contextMenu.create({id:M.ITEM+'/enlist',icons:[{icon:new URL('icon.svg',location.href).href,label:'Imperium: в сражение',filter:{roles:['GM'],permissions:['UPDATE'],every:[{key:'layer',value:'CHARACTER'},{key:'type',value:'IMAGE'}]}}],async onClick(context){
+ OBR.contextMenu.create({id:M.ITEM+'/enlist',icons:[{icon:new URL('icon.png?v=0.5.0',location.href).href,label:'Imperium: в сражение',filter:{roles:['GM'],permissions:['UPDATE'],every:[{key:'layer',value:'CHARACTER'},{key:'type',value:'IMAGE'}]}}],async onClick(context){
    if(await OBR.player.getRole()!=='GM'||!await OBR.scene.isReady())return;
    await OBR.scene.items.updateItems(context.items.filter(M.eligible),items=>{for(const i of items){const t=M.readToken(E,i);t.inCombat=true;i.metadata[M.ITEM]=M.itemData(t);}});schedule();
  }});
