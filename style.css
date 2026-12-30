@@ -21,3 +21,16 @@
 .profile-field span{overflow-wrap:anywhere;line-height:1.2}.profile-field small{display:block;color:var(--muted);font-size:10px}
 .profile-field input{min-width:0;width:100%;padding:5px 2px;text-align:center}
 @media(max-width:460px){.roster-edit{grid-template-columns:repeat(3,minmax(0,1fr))}.profile-grid{grid-template-columns:repeat(2,minmax(0,1fr))}.profile-column:first-child{grid-column:1/-1}.profile-column:first-child .profile-field{grid-template-columns:1fr 55px}}
+
+/* Current / maximum are both editable; wide resources get more space. */
+.roster-edit{grid-template-columns:repeat(2,minmax(114px,1.42fr)) repeat(3,minmax(70px,1fr));gap:5px}
+.roster-pair{display:grid;grid-template-columns:minmax(0,1fr) 8px minmax(0,1fr);align-items:center;gap:1px;min-width:0;border-radius:5px;background:#151b24}
+.roster-pair>span{font-size:13px;color:#9299a2;text-align:center}
+.roster-pair input{border:0;background:transparent;min-width:0;width:100%;font-size:12px;padding:4px 0;line-height:1.25}
+.roster-pair input:focus{outline:1px solid var(--gold);outline-offset:-1px;border-radius:3px}
+.roster-pair .roster-max{color:#c3c7d0;font-weight:500}
+.roster-adjust button{line-height:24px}
+.roster-field>label{white-space:nowrap}
+@media(max-width:590px){.roster-edit{grid-template-columns:repeat(2,minmax(110px,1fr)) repeat(1,minmax(82px,1fr))}}
+@media(max-width:340px){.roster-edit{grid-template-columns:repeat(2,minmax(0,1fr))}}
+.battle-sigil img{width:min(50vw,580px);max-height:37vh;object-fit:contain;filter:drop-shadow(0 8px 18px #160d04) drop-shadow(0 0 20px #b47b35aa)}

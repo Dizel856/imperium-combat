@@ -6,3 +6,5 @@ assert.equal(V.statusPosition(b,100,0).size,30);assert.notEqual(V.statusPosition
 assert.equal(V.transition(null,3),null);assert.equal(V.transition(0,1).kind,'start');assert.equal(V.transition(1,2).kind,'round');assert.equal(V.transition(2,0).kind,'end');assert.equal(V.transition(2,2),null);
 assert.equal(V.values(E.token('demo','threat',0,0),K).length,5);
 console.log('Visual geometry, status descriptions and announcement transitions passed');
+
+const fs=require('node:fs'),manifest=JSON.parse(fs.readFileSync('manifest.json','utf8')),toolbar=fs.readFileSync('action-skull.svg','utf8');assert.ok(manifest.action.icon.endsWith('/action-skull.svg'));assert.ok(toolbar.includes('fill-rule="evenodd"'));assert.ok(!toolbar.includes('<rect'));assert.ok(manifest.permissions.some(p=>p.name==='autoplay'));assert.ok(fs.readFileSync('announcement.html','utf8').includes('assets/imperial-eagle.png'));assert.ok(fs.readFileSync('app.js','utf8').includes('key===k||max===k'));console.log('Toolbar silhouette, announcements and inline maxima verified');

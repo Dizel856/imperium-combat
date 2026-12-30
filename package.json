@@ -1,1 +1,1 @@
-{"name":"imperium-combat","version":"0.5.0","private":true,"scripts":{"test":"node tests.cjs && node integration-tests.cjs && node visual-tests.cjs","build":"node build.mjs"},"dependencies":{"@owlbear-rodeo/sdk":"3.1.0"},"devDependencies":{"esbuild":"0.25.8","@resvg/resvg-js":"2.6.2"}}
+{"name":"imperium-combat","version":"0.5.1","private":true,"scripts":{"test":"node tests.cjs && node integration-tests.cjs && node visual-tests.cjs","build":"node build.mjs"},"dependencies":{"@owlbear-rodeo/sdk":"3.1.0"},"devDependencies":{"esbuild":"0.25.8","@resvg/resvg-js":"2.6.2"}}

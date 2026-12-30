@@ -34,7 +34,7 @@ async function connect(){
         last='';banner('Сохранено в сцене');
       }finally{busy=false;document.body.classList.remove('saving');pending=false;schedule();}
     },async select(ids){await OBR.player.select(ids);}};
-    const script=document.createElement('script');script.src='app.js?v=0.5.0';script.onerror=()=>banner('Не удалось загрузить интерфейс.',true);document.body.append(script);loaded=true;
+    const script=document.createElement('script');script.src='app.js?v=0.5.1';script.onerror=()=>banner('Не удалось загрузить интерфейс.',true);document.body.append(script);loaded=true;
   }else{last='';listeners.forEach(fn=>fn(s,selection));}
   banner('Сцена подключена · выделите токены на карте');
 }
