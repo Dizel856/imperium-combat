@@ -16,3 +16,18 @@ p{min-height:1.4em;margin:0;color:#d4b98b;font:600 clamp(11px,1.35vw,19px)/1.35 
 @keyframes eagle{0%{transform:scale(.88) translateY(8px);opacity:.45}22%{opacity:1}100%{transform:scale(1.045) translateY(-4px);opacity:1}}
 @media(prefers-reduced-motion:reduce){#announcement.playing{animation:reveal 3.5s linear both}.playing .heraldry{animation:none}}
 @media(max-height:420px){.heraldry{height:35vh;width:min(54vw,600px)}h1{font-size:clamp(22px,6vh,44px)}}
+
+
+/* Keep movement on compositor-friendly transform and opacity, stagger the layers. */
+#announcement.playing{animation:reveal-polished 3.5s linear both}
+.halo{filter:none;background:radial-gradient(ellipse at 50% 40%,#b084493b 0%,#a46a2319 22%,transparent 53%)}
+#announcement.playing .heraldry{animation:eagle-polished 3.5s cubic-bezier(.2,.7,.22,1) both;will-change:transform,opacity}
+#announcement.playing .banner{animation:banner-polished 3.5s cubic-bezier(.18,.77,.3,1) both;will-change:transform,opacity}
+#announcement.playing .rule{animation:rule-polished 3.5s cubic-bezier(.2,.7,.2,1) both;transform-origin:center}
+.heraldry{filter:drop-shadow(0 9px 17px #000b) drop-shadow(0 0 15px #c28b4750)}
+h1{font-size:clamp(24px,5.1vw,84px);letter-spacing:.05em;line-height:1.12}
+@keyframes reveal-polished{0%{opacity:0}12%{opacity:.98}18%,77%{opacity:1}88%{opacity:.76}100%{opacity:0}}
+@keyframes eagle-polished{0%{opacity:0;transform:translateY(14px) scale(.92)}12%{opacity:.78}25%{opacity:1;transform:translateY(0) scale(1)}100%{opacity:1;transform:translateY(-5px) scale(1.045)}}
+@keyframes banner-polished{0%,8%{opacity:0;transform:translateY(12px)}25%{opacity:1;transform:translateY(0)}100%{opacity:1;transform:translateY(-2px)}}
+@keyframes rule-polished{0%,8%{opacity:0;transform:scaleX(.25)}29%,100%{opacity:1;transform:scaleX(1)}}
+@media(prefers-reduced-motion:reduce){#announcement.playing .heraldry,#announcement.playing .banner,#announcement.playing .rule{animation:none;will-change:auto}#announcement.playing{animation:reveal 3.5s linear both}}

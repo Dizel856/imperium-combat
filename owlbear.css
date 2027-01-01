@@ -19,3 +19,18 @@
 .condition-help-row{display:flex;align-items:flex-start;gap:9px;padding:8px 10px;border:1px solid #38414d;background:#222a34;border-radius:5px}
 .condition-help-row div{min-width:0}.condition-help-row small{display:block;color:#bdc6d2;margin-top:2px;line-height:1.5}
 #condition-help{display:grid;gap:5px;margin-top:9px}
+
+
+.owlbear .layout{gap:9px;padding:9px;max-width:720px}
+.owlbear .top{padding:10px 12px;min-height:48px}
+.owlbear .brand .mark{font-size:21px}
+.owlbear #connection{padding:6px 12px;background:#1a272b;color:#b5d5ca;line-height:1.3;border-bottom:1px solid #34434b}
+.owlbear #connection.blocking{padding:24px;color:#f2cca7;background:#302820}
+.owlbear.saving #connection{background:#2f2b23;color:#e8c88d}
+.owlbear.saving .layout,.owlbear.saving .top{opacity:1;pointer-events:none}
+.owlbear .pane{max-height:min(390px,55vh)}
+.owlbear .scene-foot{min-height:48px;gap:9px}
+.owlbear .fields{grid-template-columns:repeat(5,minmax(0,1fr))}
+.owlbear .profile-grid{grid-template-columns:repeat(3,minmax(0,1fr))}
+.owlbear .inspector-head{gap:8px}
+@media(max-width:480px){.owlbear .fields{grid-template-columns:repeat(3,minmax(0,1fr))}.owlbear .profile-grid{grid-template-columns:repeat(2,minmax(0,1fr))}.owlbear .profile-column:first-child{grid-column:1/-1}}

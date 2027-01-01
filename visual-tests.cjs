@@ -8,3 +8,9 @@ assert.equal(V.values(E.token('demo','threat',0,0),K).length,5);
 console.log('Visual geometry, status descriptions and announcement transitions passed');
 
 const fs=require('node:fs'),manifest=JSON.parse(fs.readFileSync('manifest.json','utf8')),toolbar=fs.readFileSync('action-skull.svg','utf8');assert.ok(manifest.action.icon.endsWith('/action-skull.svg'));assert.ok(toolbar.includes('fill-rule="evenodd"'));assert.ok(!toolbar.includes('<rect'));assert.ok(manifest.permissions.some(p=>p.name==='autoplay'));assert.ok(fs.readFileSync('announcement.html','utf8').includes('assets/imperial-eagle.png'));assert.ok(fs.readFileSync('app.js','utf8').includes('key===k||max===k'));console.log('Toolbar silhouette, announcements and inline maxima verified');
+
+
+const D=require('./overlay-model.cjs'),L='label',mk=(id,key,text)=>({id,type:'TEXT',attachedTo:'t',text:{plainText:text},position:{x:1,y:2},metadata:{[L]:{key}}});
+const old=[mk('a','stat-1','1'),mk('b','stat-2','2')],next=[mk('new-a','stat-1','3'),mk('new-b','stat-2','2')],plan=D.plan(old,next,L);assert.equal(plan.remove.length,0);assert.equal(plan.add.length,0);assert.equal(plan.updates.size,1);assert.equal(plan.updates.get('a').text.plainText,'3');
+const switched=D.plan([...old,mk('duplicate','stat-1','1')],[next[0],mk('c','stat-3','4')],L);assert.deepEqual(switched.remove.sort(),['b','duplicate']);assert.equal(switched.add[0].id,'c');
+console.log('Stable overlay IDs, minimal updates and duplicate cleanup passed');

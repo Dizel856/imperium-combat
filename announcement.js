@@ -7,6 +7,7 @@ document.getElementById('title').textContent=kind==='start'?'БОЙ НАЧАЛС
 document.getElementById('subtitle').textContent=kind==='start'?'РАУНД I':kind==='round'?'БОЙ ПРОДОЛЖАЕТСЯ':'';
 let started=false,ready=false,finished=false;
 function close(){finished=true;if(ready)OBR.modal.close(q.get('id')).catch(console.warn);}
-function start(){if(started)return;started=true;main.classList.add('playing');if(q.get('sound')==='1'){let enabled=true;try{enabled=localStorage.getItem('imperium-combat-sound-v1')!=='off';}catch{}if(enabled){const cue=new Audio('assets/cue-'+kind+'.wav?v=0.5.1');cue.volume=.45;cue.play().catch(()=>{});}}setTimeout(close,3650);}
-if(img.complete)start();else{img.addEventListener('load',start,{once:true});img.addEventListener('error',start,{once:true});setTimeout(start,1800);}
+function start(){if(started)return;started=true;main.classList.add('playing');if(q.get('sound')==='1'){let enabled=true;try{enabled=localStorage.getItem('imperium-combat-sound-v1')!=='off';}catch{}if(enabled){const cue=new Audio('assets/cue-'+kind+'.wav?v=0.6.0');cue.volume=.45;cue.play().catch(()=>{});}}setTimeout(close,3650);}
+if(typeof img.decode==='function')img.decode().then(start,start);else if(img.complete)start();else{img.addEventListener('load',start,{once:true});img.addEventListener('error',start,{once:true});}setTimeout(start,1800);
 OBR.onReady(()=>{ready=true;if(finished)close();});
+
