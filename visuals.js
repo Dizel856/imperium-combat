@@ -21,7 +21,7 @@ const conditions={
  Dead:{id:'dead',color:'#e2e5ea',path:'M5 15V9a7 7 0 0 1 14 0v6l-3 2v4H8v-4z M8 11h2 M14 11h2 M12 15v2 M10 21v-3 M14 21v-3',tip:'Мёртв: не участвует в очереди ходов.'}
 };
 const condition=c=>conditions[String(c).split(' · ')[0]]||{id:'unknown',color:'#ccc',path:'M12 4v10 M12 19v1',tip:'Эффект уточняет мастер.'};
-const values=(t,K)=>[t.wounds+'/'+t.maxWounds,t.shock+'/'+t.maxShock,K.effective(t).defence,t.resilience,t.determination].map(String);
+const values=(t,K,view='full')=>[view==='limited'?t.wounds:t.wounds+'/'+t.maxWounds,view==='limited'?t.shock:t.shock+'/'+t.maxShock,K.effective(t).defence,t.resilience,t.determination].map(String);
 const card={width:500,height:86,worldWidth:2.05,topGap:.22};
 function geometry(b,dpi){const ratio=dpi*card.worldWidth/card.width;return {ratio,width:card.width*ratio,height:card.height*ratio,left:b.center.x-card.width*ratio/2,top:b.max.y+dpi*card.topGap};}
 function statusPosition(b,dpi,index){const size=dpi*.30;return {x:b.max.x-size*.22-Math.floor(index/4)*size,y:b.min.y+size*.35+(index%4)*size*1.04,size};}
@@ -29,3 +29,4 @@ function transition(from,to){if(from===null||from===undefined||to===from)return 
 const api={stats,conditions,condition,values,card,geometry,statusPosition,transition};
 if(typeof module!=='undefined')module.exports=api;else root.ImperiumVisuals=api;
 })(typeof window!=='undefined'?window:globalThis);
+

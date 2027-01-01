@@ -6,10 +6,11 @@ const blank=()=>({version:1,tokens:[],combat:{round:0,active:null,done:[],nextSi
 function readToken(E,i){
   const p=i.metadata?.[ITEM];
   const base=E.token(i.name||'Токен','threat',50,45,i.id);
-  return E.normalizeToken({...base,...(p&&p.version===1?p.data:{}),id:i.id,x:50,y:45});
+  const data=p?.version===1?p.data||{}:{};
+  return E.normalizeToken({...base,...data,playerView:data.playerView??(data.side==='agent'?'full':'limited'),registered:!!(p?.version===1&&p.data?.registered!==false),id:i.id,x:50,y:45});
 }
 function readState(E,items,meta,selection=[]){
-  const selected=new Set(selection);const raw=meta?.[SCENE], s={...blank(),...(raw?.version===1?raw:{}),tokens:items.filter(i=>eligible(i)&&(i.metadata?.[ITEM]||selected.has(i.id))).map(i=>readToken(E,i))};
+  const selected=new Set(selection);const raw=meta?.[SCENE], s={...blank(),...(raw?.version===1?raw:{}),tokens:items.filter(i=>eligible(i)&&((i.metadata?.[ITEM]?.version===1&&i.metadata[ITEM].data?.registered!==false)||selected.has(i.id))).map(i=>readToken(E,i))};
   E.reconcile(s);return s;
 }
 function itemData(t){const {id,x,y,...data}=t;return {version:1,data};}
@@ -35,5 +36,6 @@ function mergeToken(E,before,after,currentItem){
  }
  return {version:1,data:current};
 }
-module.exports={ITEM,SCENE,LABEL,eligible,blank,readToken,readState,itemData,sceneData,delta,mergeToken,same};
+function overlayView(token,item,role){if(!token?.registered||!token.showStats||!item)return null;if(role==='GM')return 'full';if(role!=='PLAYER'||item.visible===false)return null;return token.playerView==='full'?'full':'limited';}
+module.exports={overlayView,ITEM,SCENE,LABEL,eligible,blank,readToken,readState,itemData,sceneData,delta,mergeToken,same};
 

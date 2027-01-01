@@ -1,6 +1,6 @@
 {
   "name": "Imperium Combat",
-  "version": "0.6.0",
+  "version": "0.7.0",
   "manifest_version": 1,
   "description": "Боевой трекер Wrath & Glory: участники, раны, шок, состояния и D66.",
   "icon": "https://dizel856.github.io/imperium-combat/imperium-skull.png",
@@ -8,11 +8,11 @@
   "action": {
     "title": "Imperium Combat",
     "icon": "https://dizel856.github.io/imperium-combat/action-skull.svg",
-    "popover": "https://dizel856.github.io/imperium-combat/action.html?v=0.6.0",
+    "popover": "https://dizel856.github.io/imperium-combat/action.html?v=0.7.0",
     "width": 660,
     "height": 760
   },
-  "background_url": "https://dizel856.github.io/imperium-combat/background.html?v=0.6.0",
+  "background_url": "https://dizel856.github.io/imperium-combat/background.html?v=0.7.0",
   "permissions": [
     {
       "name": "autoplay",

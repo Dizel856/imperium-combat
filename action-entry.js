@@ -49,7 +49,7 @@ async function connect(){
    const snap=await snapshot();if(stamp!==epoch)return;ready=true;selection=snap.selection;
    if(!loaded){
      window.ImperiumBridge={state:snap.state,selection,subscribe(fn){listeners.add(fn);return ()=>listeners.delete(fn);},save,async select(ids){await OBR.player.select(ids);}};
-     const script=document.createElement('script');script.src='app.js?v=0.6.0';script.onerror=()=>{loaded=false;banner('Не удалось загрузить интерфейс.',true);};document.body.append(script);loaded=true;last=JSON.stringify([snap.state,selection]);
+     const script=document.createElement('script');script.src='app.js?v=0.7.0';script.onerror=()=>{loaded=false;banner('Не удалось загрузить интерфейс.',true);};document.body.append(script);loaded=true;last=JSON.stringify([snap.state,selection]);
    }else{window.ImperiumBridge.state=snap.state;window.ImperiumBridge.selection=selection;publish(snap,true);}
    banner('Сцена подключена · выделите токены на карте');
  }catch(e){if(stamp===epoch)banner('Ошибка подключения: '+e.message,true);}
